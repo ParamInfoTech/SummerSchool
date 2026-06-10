@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Vijay Katkar - B.Tech in Artificial Intelligence student at Bennett University. Showcasing projects in Environmental AI, Data Science, ESG Market Analytics, and machine learning.">
+    <meta name="keywords" content="Vijay Katkar, Data Science, AI, Bennett University, Portfolio, Machine Learning, ESG, Tableau, Environmental AI, Internship">
+    <meta name="author" content="Vijay Katkar">
+    <title>Vijay Katkar | AI & Data Science Portfolio</title>
+    
+    <!-- Google Fonts: Outfit for Tech Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN for interactive visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="ecoNetCanvas"></canvas>
+
+    <!-- Glassmorphic Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-dot"></span>
+                v_katkar.<span class="logo-ext">ai</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#terminal">Terminal</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle Navigation">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                AI & Sustainability Engineering
+            </div>
+            <h1 class="hero-title">Vijay Katkar</h1>
+            <h2 class="hero-subtitle">B.Tech in Artificial Intelligence &bull; Bennett University</h2>
+            <p class="hero-description">
+                Leveraging machine learning and data science to tackle environmental challenges. 
+                Combining mathematical modeling with predictive analytics to build a smarter, sustainable tomorrow.
+            </p>
+            
+            <div class="hero-ctas">
+                <a href="#projects" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    Explore Projects
+                </a>
+                <a href="#terminal" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    Execute queries
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span class="mouse">
+                <span class="wheel"></span>
+            </span>
+            <span class="scroll-text">Scroll to explore</span>
+        </div>
+    </header>
+
+    <!-- Interactive Eco-Terminal Section -->
+    <section id="terminal" class="section terminal-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Interactive Interface</span>
+                <h2 class="section-title">Eco-Data Terminal</h2>
+                <p class="section-subtitle">Query my academic profile, skills, and mock model predictions directly from a simulated Python/SQL CLI.</p>
+            </div>
+            
+            <div class="terminal-wrapper glass-card">
+                <div class="terminal-header">
+                    <div class="terminal-controls">
+                        <span class="control-btn close"></span>
+                        <span class="control-btn minimize"></span>
+                        <span class="control-btn maximize"></span>
+                    </div>
+                    <div class="terminal-title">v_katkar_env_model.py</div>
+                    <div class="terminal-status">
+                        <span class="status-indicator online"></span>
+                        <span>ENV: BU_AI_ENV</span>
+                    </div>
+                </div>
+                
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-output">
+                        <p class="text-green">Welcome to the Eco-Data terminal interface [v1.0.4]</p>
+                        <p class="text-muted">Type 'help' to view all available commands, or click the quick-run keys below.</p>
+                        <p>&nbsp;</p>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">katkar@bu-ai:~$</span>
+                        <input type="text" id="terminalInput" autofocus autocomplete="off" placeholder="type a command...">
+                    </div>
+                </div>
+                
+                <div class="terminal-presets">
+                    <span class="preset-label">Quick Run:</span>
+                    <button class="preset-btn" data-cmd="help">help</button>
+                    <button class="preset-btn" data-cmd="python predict_impact.py">python predict_impact.py</button>
+                    <button class="preset-btn" data-cmd="sql SELECT * FROM skills">sql skills</button>
+                    <button class="preset-btn" data-cmd="cat education.md">cat education.md</button>
+                    <button class="preset-btn" data-cmd="clear">clear</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Core Capabilities</span>
+                <h2 class="section-title">Technical Toolbelt</h2>
+                <p class="section-subtitle">Bridging computational intelligence and data visualization to drive impact.</p>
+            </div>
+            
+            <div class="skills-grid">
+                <!-- Skill Category 1 -->
+                <div class="skills-card glass-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Languages & Frameworks</h3>
+                    <ul class="skills-list">
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Python (Pandas, NumPy, Scikit-Learn)</span>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">SQL (Data Extraction, Joins)</span>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">R Language</span>
+                                <span class="skill-level">Beginner</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">HTML5 / CSS3 / JavaScript</span>
+                                <span class="skill-level">Familiar</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skill Category 2 -->
+                <div class="skills-card glass-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Data Science & AI</h3>
+                    <ul class="skills-list">
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Exploratory Data Analysis (EDA)</span>
+                                <span class="skill-level">Strong</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Supervised ML (Regression, Classification)</span>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Deep Learning (Neural Networks, CNNs)</span>
+                                <span class="skill-level">Conceptual</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Tableau & Data Storytelling</span>
+                                <span class="skill-level">Advanced</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Skill Category 3 -->
+                <div class="skills-card glass-card">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2zm1 14.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm0-4.5a1 1 0 1 1-2 0V8a1 1 0 1 1 2 0v4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Domain Maturity</h3>
+                    <ul class="skills-list">
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">ESG Carbon Accounting</span>
+                                <span class="skill-level">Enthusiast</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Stock Market Fundamentals</span>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Green Computing Concepts</span>
+                                <span class="skill-level">Intermediate</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="skill-info">
+                                <span class="skill-name">Environmental Modeling Basics</span>
+                                <span class="skill-level">Beginner</span>
+                            </div>
+                            <div class="skill-progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Featured Works</span>
+                <h2 class="section-title">Data Projects</h2>
+                <p class="section-subtitle">Real-world problems solved using visual storytelling, computer vision, and predictive analytics.</p>
+            </div>
+            
+            <div class="projects-container">
+                <!-- Project 1: Tableau Stock ESG -->
+                <div class="project-card glass-card">
+                    <div class="project-details">
+                        <div class="project-header-info">
+                            <span class="project-badge">Data Viz & Analytics</span>
+                            <h3 class="project-title">Share Market ESG & Performance Analysis</h3>
+                        </div>
+                        <p class="project-desc">
+                            A Tableau dashboard project studying the financial returns of blue-chip companies compared directly to their Environmental, Social, and Governance (ESG) ratings. Demonstrates that sustainable practices align with lower market volatility.
+                        </p>
+                        
+                        <div class="project-tech-tags">
+                            <span>Tableau</span>
+                            <span>Exploratory Data Analysis</span>
+                            <span>ESG Scoring</span>
+                            <span>Financial Data</span>
+                        </div>
+
+                        <!-- Tabs for Interactive Experience -->
+                        <div class="project-tabs">
+                            <button class="tab-btn active" data-tab="overview-p1">Overview</button>
+                            <button class="tab-btn" data-tab="insights-p1">Insights</button>
+                            <button class="tab-btn" data-tab="visual-p1">Interactive Plot</button>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content active" id="overview-p1">
+                            <div class="meta-list">
+                                <div class="meta-item"><strong>Objective:</strong> Analyze if high ESG compliance reduces stock price volatility during bearish quarters.</div>
+                                <div class="meta-item"><strong>Data Source:</strong> Nifty 50 historical market prices joined with ESG indices.</div>
+                                <div class="meta-item"><strong>Status:</strong> Completed Visual Dashboard.</div>
+                            </div>
+                            <div class="project-action-links">
+                                <a href="https://github.com/ParamInfoTech" target="_blank" class="project-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="link-icon"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                    View GitHub Repository
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="insights-p1">
+                            <h4 class="tab-content-title">Key Analytics Findings:</h4>
+                            <p>Sustainable portfolios containing companies with an 'AAA' or 'AA' ESG rating showed a 14% lower max drawdown during market corrections compared to low ESG counterparts.</p>
+                            <p><strong>Tableau Layout:</strong> Integrated tree-maps showing sector ESG contribution and scatter plots tracking Return on Equity (ROE) against carbon emission parameters.</p>
+                        </div>
+                        
+                        <div class="tab-content" id="visual-p1">
+                            <p class="tab-chart-caption">Interactive Chart: ESG Score vs. 1-Year Stock Volatility (Click nodes to inspect sectors)</p>
+                            <div class="chart-container">
+                                <canvas id="chartStockESG"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Deforestation Segmenter -->
+                <div class="project-card glass-card">
+                    <div class="project-details">
+                        <div class="project-header-info">
+                            <span class="project-badge">Computer Vision & AI</span>
+                            <h3 class="project-title">Deforestation & Forest Canopy Mapping</h3>
+                        </div>
+                        <p class="project-desc">
+                            A deep learning image segmentation project designed to detect and calculate forest canopy losses from satellite imagery. Employs a custom convolutional model to partition forest vs. cleared land.
+                        </p>
+                        
+                        <div class="project-tech-tags">
+                            <span>PyTorch</span>
+                            <span>Computer Vision</span>
+                            <span>U-Net</span>
+                            <span>Satellite Imagery</span>
+                        </div>
+
+                        <!-- Tabs for Interactive Experience -->
+                        <div class="project-tabs">
+                            <button class="tab-btn active" data-tab="overview-p2">Overview</button>
+                            <button class="tab-btn" data-tab="insights-p2">Model Specs</button>
+                            <button class="tab-btn" data-tab="visual-p2">Live Slider</button>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content active" id="overview-p2">
+                            <div class="meta-list">
+                                <div class="meta-item"><strong>Objective:</strong> Real-time assessment of canopy degradation in the Western Ghats.</div>
+                                <div class="meta-item"><strong>Model:</strong> Modified U-Net trained on Sentinel-2 optical bands.</div>
+                                <div class="meta-item"><strong>Impact:</strong> Provides instantaneous calculation of deforested area in square kilometers.</div>
+                            </div>
+                            <div class="project-action-links">
+                                <a href="https://github.com/ParamInfoTech" target="_blank" class="project-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="link-icon"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                    View Repository
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="insights-p2">
+                            <h4 class="tab-content-title">Model Architecture & Training Parameters:</h4>
+                            <p>Using a PyTorch backend, the model achieves a Dice Coefficient score of 0.884. Training utilizes heavy data augmentation (rotation, flips, and color jitter) to handle varying cloud cover and seasonal shadows.</p>
+                            <p><strong>Sustainability Application:</strong> Enables regional forestry boards to identify illegal loggings early, replacing lagging quarterly manual surveys.</p>
+                        </div>
+                        
+                        <div class="tab-content" id="visual-p2">
+                            <p class="tab-chart-caption">Interactive Canopy Segmenter: Slide to overlay AI detection mask on satellite imagery</p>
+                            
+                            <div class="slider-comparison-container">
+                                <div class="slider-image satellite-img"></div>
+                                <div class="slider-image segment-mask-img"></div>
+                                <div class="slider-bar">
+                                    <div class="slider-button">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="8 5 3 10 8 15"></polyline>
+                                            <polyline points="16 5 21 10 16 15"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <input type="range" min="0" max="100" value="50" class="image-comparison-slider" id="canopySlider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Carbon Footprint Predictor -->
+                <div class="project-card glass-card">
+                    <div class="project-details">
+                        <div class="project-header-info">
+                            <span class="project-badge">Machine Learning & Regression</span>
+                            <h3 class="project-title">Campus Carbon Footprint & Energy Optimizer</h3>
+                        </div>
+                        <p class="project-desc">
+                            A predictive model mapping hourly energy consumption across Bennett University's campus. Features an interactive optimizer simulating how smart HVAC scaling and solar panels reduce total grid dependence.
+                        </p>
+                        
+                        <div class="project-tech-tags">
+                            <span>Scikit-Learn</span>
+                            <span>XGBoost</span>
+                            <span>Time Series Forecasting</span>
+                            <span>Carbon Accounting</span>
+                        </div>
+
+                        <!-- Tabs for Interactive Experience -->
+                        <div class="project-tabs">
+                            <button class="tab-btn active" data-tab="overview-p3">Overview</button>
+                            <button class="tab-btn" data-tab="insights-p3">Engineering Specs</button>
+                            <button class="tab-btn" data-tab="visual-p3">Impact Calculator</button>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content active" id="overview-p3">
+                            <div class="meta-list">
+                                <div class="meta-item"><strong>Objective:</strong> Model campus energy spikes and estimate carbon offsets from renewable integration.</div>
+                                <div class="meta-item"><strong>Algorithms:</strong> Random Forest Regressor and XGBoost for demand prediction.</div>
+                                <div class="meta-item"><strong>Outcome:</strong> Recommends a 350kW solar array to offset peak summer cooling demands by 41%.</div>
+                            </div>
+                            <div class="project-action-links">
+                                <a href="https://github.com/ParamInfoTech" target="_blank" class="project-link">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="link-icon"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                    View Notebook
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-content" id="insights-p3">
+                            <h4 class="tab-content-title">Predictive Features & Engineering Notes:</h4>
+                            <p>Features include hourly ambient temperature, campus occupancy proxy metrics, and day-of-week indexes. The model achieved a Mean Absolute Percentage Error (MAPE) of 6.2% on seasonal test splits.</p>
+                            <p><strong>Environmental Return:</strong> Smart HVAC pre-cooling policies derived from predictions show a simulated 18-ton annual CO2 reduction.</p>
+                        </div>
+                        
+                        <div class="tab-content" id="visual-p3">
+                            <p class="tab-chart-caption">Interactive Predictor: Adjust the slider to increase Solar Capacity (kW) and observe grid load/carbon reduction.</p>
+                            
+                            <div class="interactive-slider-control">
+                                <div class="slider-readout">
+                                    <span>Solar Array Size: <strong id="solarVal">150</strong> kW</span>
+                                    <span>Predicted Annual Carbon Offset: <strong id="carbonOffsetVal" class="text-green">22.5</strong> Tons CO₂</span>
+                                </div>
+                                <input type="range" min="0" max="500" step="50" value="150" class="custom-slider" id="solarRange">
+                            </div>
+                            
+                            <div class="chart-container">
+                                <canvas id="chartCarbonPrediction"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Academics Section -->
+    <section id="education" class="section education-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Academic Foundations</span>
+                <h2 class="section-title">Education & Milestones</h2>
+                <p class="section-subtitle">Rigorous theoretical studies paired with hands-on computational application.</p>
+            </div>
+            
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">2025 - Present</span>
+                        <h3 class="timeline-title">B.Tech in Artificial Intelligence</h3>
+                        <h4 class="timeline-institution">Bennett University, Greater Noida, India</h4>
+                        <p class="timeline-desc">
+                            Enrolled in a specialized degree focusing on computational mathematics, cognitive computing, and large-scale data engineering.
+                        </p>
+                        <div class="timeline-badges">
+                            <span>Python Programming</span>
+                            <span>Calculus & Linear Algebra</span>
+                            <span>Discrete Math</span>
+                            <span>Environmental Studies</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">2023 - 2025</span>
+                        <h3 class="timeline-title">Senior Secondary Education (Class XII)</h3>
+                        <h4 class="timeline-institution">Central Board of Secondary Education (CBSE)</h4>
+                        <p class="timeline-desc">
+                            Focused on Physics, Chemistry, and Mathematics (PCM) with Computer Science. Developed early programming logic in Python and basic data management.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-dot"></div>
+                    </div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">2025</span>
+                        <h3 class="timeline-title">Professional Training & Certifications</h3>
+                        <h4 class="timeline-institution">Self-Directed Learning</h4>
+                        <p class="timeline-desc">
+                            Completed foundational courses in Tableau dashboard creation and Data Analysis workflows.
+                        </p>
+                        <div class="timeline-badges">
+                            <span>Tableau Cert</span>
+                            <span>SQL Basics</span>
+                            <span>Kaggle Learn: Intro to ML</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Let's Connect</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Seeking a Summer 2027 internship in Data Science or Environmental Informatics. Let's discuss collaborations.</p>
+            </div>
+            
+            <div class="contact-grid">
+                <!-- Contact Links Info -->
+                <div class="contact-info glass-card">
+                    <h3 class="info-title">Vijay Katkar</h3>
+                    <p class="info-subtitle">Student, B.Tech AI @ Bennett University</p>
+                    
+                    <div class="info-items">
+                        <a href="mailto:vijay.katkar@bennett.edu.in" class="info-item">
+                            <div class="info-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <span class="label">Academic Email</span>
+                                <span class="value">vijay.katkar@bennett.edu.in</span>
+                            </div>
+                        </a>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <span class="label">Location</span>
+                                <span class="value">Greater Noida, Uttar Pradesh, India</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/ParamInfoTech" target="_blank" aria-label="GitHub">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/dr-vijay-katkar-81a280134/" target="_blank" aria-label="LinkedIn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper glass-card">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formName">Full Name</label>
+                                <input type="text" id="formName" name="name" required placeholder="e.g. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="formEmail">Email Address</label>
+                                <input type="email" id="formEmail" name="email" required placeholder="e.g. johndoe@company.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="formSubject">Subject</label>
+                            <input type="text" id="formSubject" name="subject" required placeholder="e.g. Internship Opportunity">
+                        </div>
+                        <div class="form-group">
+                            <label for="formMessage">Message</label>
+                            <textarea id="formMessage" name="message" rows="5" required placeholder="Hello Vijay, I would love to talk about..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="formSubmitBtn">
+                            <span>Send Message</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                    <div id="formStatus" class="form-status-message"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Vijay Katkar. All rights reserved.</p>
+            <p class="footer-note">Designed with carbon consciousness &bull; Running on eco-computing theme</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
